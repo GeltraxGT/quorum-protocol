@@ -94,7 +94,8 @@ def cmd_demo(args):
     try:
         group = QuorumGroup(["alice", "bob", "carol"], 2)
         try:
-            proposal_id = group.propose("send the group message")
+            _p = group.propose("p1", "send the group message")
+            proposal_id = getattr(_p, "id", _p)
         except (AttributeError, TypeError):
             from quorum.workflow import Proposal
 
